@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgroMart – From Farm to Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url("agriculture-bg.jpg") no-repeat center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+    animation:fadeIn 1.5s ease;
+}
+
+.container h1{
+    font-size:55px;
+    margin-bottom:15px;
+    color:#9effa8;
+}
+
+.container p{
+    font-size:22px;
+    margin-bottom:25px;
+    font-style:italic;
+}
+
+/* LOGIN BOX */
+.login-box{
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:15px;
+    width:320px;
+    margin:auto;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.btn{
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.farmer{
+    background:#2e8b57;
+    color:white;
+}
+
+.customer{
+    background:#1e6b3f;
+    color:white;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .container h1{font-size:38px;}
+    .container p{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AgroMart</h1>
+    <p>"Empowering Farmers • Feeding the Nation • Connecting Markets"</p>
+
+    <!-- LOGIN FORM -->
+    <div class="login-box">
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <div class="buttons">
+            <button class="btn farmer" onclick="farmerLogin()">🌾 Farmer Login</button>
+            <button class="btn customer" onclick="customerLogin()">🛒 Customer Login</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function farmerLogin(){
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    if(u==="farmer" && p==="farmer123"){
+        window.location.href = "farmer-dashboard.html";
+    }else{
+        alert("Invalid Farmer Username or Password");
+    }
+}
+
+function customerLogin(){
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    if(u==="customer" && p==="customer123"){
+        window.location.href = "customer-dashboard.html";
+    }else{
+        alert("Invalid Customer Username or Password");
+    }
+}
+</script>
+<form method="POST" action="/login">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+
+</body>
+</html>
